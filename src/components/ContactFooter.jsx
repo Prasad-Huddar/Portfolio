@@ -166,7 +166,7 @@ export default function ContactFooter({ onOpenResume }) {
                     type="text"
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
-                    placeholder="Jane Doe"
+                    placeholder="Enter your name"
                     className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#05080a] px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-teal-500"
                   />
                 </label>
