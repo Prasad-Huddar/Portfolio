@@ -1,5 +1,6 @@
 export const PROFILE = {
   initials: 'PH',
+  avatar: '/assets/profile.jpeg',
   name: 'Prasad Vishwanath Huddar',
   shortName: 'Prasad Huddar',
   role: 'Software Engineer & AI/ML Researcher',

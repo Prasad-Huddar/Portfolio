@@ -4,6 +4,7 @@ import {
   Mail,
   Github,
   Linkedin,
+  ScrollText,
 } from 'lucide-react';
 import { PROFILE, HERO_HIGHLIGHTS } from '../data/portfolioData';
 
@@ -99,7 +100,7 @@ function AmbientFieldCanvas({ theme }) {
   );
 }
 
-export default function Hero({ theme }) {
+export default function Hero({ theme, onOpenResume }) {
   return (
     <section
       id="top"
@@ -168,7 +169,7 @@ export default function Hero({ theme }) {
           </span>
         </div>
 
-        {/* Minimal Action Row (Only View Projects & Get in Touch) */}
+        {/* Action Row (View Projects, mobile View Resume, Get in Touch) */}
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href="#projects"
@@ -177,6 +178,14 @@ export default function Hero({ theme }) {
             <span>View Projects</span>
             <ArrowDown className="w-3.5 h-3.5" />
           </a>
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="sm:hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-teal-500 text-slate-950 text-xs font-semibold shadow-md shadow-teal-500/20 hover:opacity-95 transition-all cursor-pointer"
+          >
+            <ScrollText className="w-3.5 h-3.5" />
+            <span>View Resume</span>
+          </button>
           <a
             href="#contact"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-300 dark:border-slate-800 bg-white/80 dark:bg-[#0b1014]/80 text-slate-800 dark:text-slate-200 hover:border-teal-500/50 hover:scale-[1.03] text-xs sm:text-sm font-medium transition-all"

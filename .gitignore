@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.vite/
 .vercel/
 .env
 .env.*
@@ -8,6 +9,7 @@ dist/
 # Reference folders & raw unoptimized root assets (production assets live under public/)
 COA/
 WMN/
+Prasad H.jpeg
 Resume (8).pdf
 Delloite Technology Job Simulation.pdf
 Final INSECT 2026 Author Certificates (1).pdf

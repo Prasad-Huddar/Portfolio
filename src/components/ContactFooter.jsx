@@ -215,8 +215,16 @@ export default function ContactFooter({ onOpenResume }) {
         {/* Minimal Footer Bar */}
         <div className="pt-8 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 dark:bg-teal-400/15 text-white dark:text-teal-300 border border-slate-800 dark:border-teal-400/30 font-mono font-semibold text-[10px]">
-              {PROFILE.initials}
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-900 dark:bg-teal-400/15 text-white dark:text-teal-300 border border-teal-500/40 font-mono font-semibold text-[10px] overflow-hidden">
+              {PROFILE.avatar ? (
+                <img
+                  src={PROFILE.avatar}
+                  alt={PROFILE.shortName}
+                  className="h-full w-full object-cover object-[50%_20%] scale-125"
+                />
+              ) : (
+                PROFILE.initials
+              )}
             </span>
             <span>
               © {new Date().getFullYear()} {PROFILE.name}

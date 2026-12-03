@@ -64,8 +64,16 @@ export default function Navbar({
             href="#top"
             className="group flex items-center gap-2 pr-1 sm:pr-2 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-full"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-900 dark:bg-teal-400/15 text-white dark:text-teal-300 border border-slate-800 dark:border-teal-400/30 font-mono font-semibold text-xs tracking-wider group-hover:scale-105 transition-transform">
-              {PROFILE.initials}
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 dark:bg-teal-400/15 text-white dark:text-teal-300 border border-teal-500/40 font-mono font-semibold text-xs tracking-wider group-hover:scale-105 transition-transform overflow-hidden shadow-sm">
+              {PROFILE.avatar ? (
+                <img
+                  src={PROFILE.avatar}
+                  alt={PROFILE.shortName}
+                  className="h-full w-full object-cover object-[50%_20%] scale-125"
+                />
+              ) : (
+                PROFILE.initials
+              )}
             </span>
             <span className="font-mono text-xs font-semibold tracking-widest uppercase text-slate-800 dark:text-slate-100 hidden sm:inline">
               PRASAD
