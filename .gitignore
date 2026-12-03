@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+*.local
+
+# Reference folders & raw unoptimized root assets (production assets live under public/)
+COA/
+WMN/
+Resume (8).pdf
+Delloite Technology Job Simulation.pdf
+Final INSECT 2026 Author Certificates (1).pdf
+JP Morgan Software Engineering Job Simulation.pdf
+NOC26CS139S554200161.pdf
+A Perceptron Based Multi Layer Network for Sentiment Classification of Short Text Reviews   Conference.pptx
+A Perceptron Based.jpg
+Deloitte Tech.png
+Driven Data Competition.png
+Emotion Aware.jpg
+IEEE_Author_Certificate.png
+JP Morgam.png
+NPTEL HCI.png

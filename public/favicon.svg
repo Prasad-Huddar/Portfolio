@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b181d" />
+      <stop offset="100%" stop-color="#04080a" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#0d9488" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="18" y1="20" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Squircle -->
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#bgGrad)" stroke="url(#ringGrad)" stroke-width="2.2" />
+
+  <!-- Subtle architectural corner ticks -->
+  <path d="M12 16V12H16M48 12H52V16M12 48V52H16M48 52H52V48" stroke="#2dd4bf" stroke-opacity="0.3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Geometric P -->
+  <path
+    d="M17 44V20H25.5C29.4 20 32 22.3 32 26C32 29.7 29.4 32 25.5 32H21.2V44H17ZM21.2 28.4H25.1C26.9 28.4 27.9 27.5 27.9 26C27.9 24.5 26.9 23.6 25.1 23.6H21.2V28.4Z"
+    fill="#F8FAFC"
+  />
+
+  <!-- Geometric H with teal neural bridge crossbar -->
+  <path d="M35.5 20H39.7V44H35.5V20ZM44.8 20H49V44H44.8V20Z" fill="#F8FAFC" />
+  <rect x="39.2" y="29.9" width="6.2" height="4.1" rx="1.4" fill="url(#accentGrad)" />
+
+  <!-- Minimal live signal node -->
+  <circle cx="50.5" cy="13.5" r="3.2" fill="#2dd4bf" />
+  <circle cx="50.5" cy="13.5" r="5.5" stroke="#2dd4bf" stroke-opacity="0.32" stroke-width="1.2" />
+</svg>

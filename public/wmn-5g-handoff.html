@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5G A3-Event Handoff Simulation — Technical Report</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #05080a;
+        --surface: #0a1014;
+        --surface-alt: #0d151b;
+        --border: #1e293b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #2dd4bf;
+        --accent-soft: rgba(45, 212, 191, 0.12);
+      }
+      body.light {
+        --bg: #faf9f6;
+        --surface: #ffffff;
+        --surface-alt: #f3f6f5;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0d9488;
+        --accent-soft: rgba(13, 148, 136, 0.1);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Inter', system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      h1, h2, h3 {
+        font-family: 'Newsreader', Georgia, serif;
+        font-weight: 500;
+        margin: 0;
+      }
+      code, .mono {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 4rem;
+      }
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-bottom: 1.5rem;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.5rem 0.95rem;
+        border-radius: 9999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.78rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .btn:hover {
+        border-color: var(--accent);
+      }
+      .tag {
+        display: inline-block;
+        padding: 0.25rem 0.7rem;
+        border-radius: 9999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .hero {
+        margin-bottom: 2.5rem;
+      }
+      .hero h1 {
+        font-size: clamp(1.9rem, 4vw, 2.9rem);
+        line-height: 1.15;
+        margin: 0.75rem 0;
+      }
+      .hero p {
+        color: var(--muted);
+        max-width: 72ch;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 0.9rem;
+        margin: 1.75rem 0 2.5rem;
+      }
+      .kpi {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1rem 1.1rem;
+      }
+      .kpi .label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .kpi .val {
+        font-family: 'Newsreader', serif;
+        font-size: 1.65rem;
+        color: var(--accent);
+        margin-top: 0.2rem;
+      }
+      section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1.25rem;
+        padding: 1.6rem;
+        margin-bottom: 1.5rem;
+      }
+      section h2 {
+        font-size: 1.6rem;
+        margin-bottom: 0.85rem;
+      }
+      section h3 {
+        font-size: 1.15rem;
+        margin: 1.25rem 0 0.5rem;
+        color: var(--accent);
+      }
+      p, li {
+        font-size: 0.93rem;
+        color: var(--muted);
+      }
+      strong {
+        color: var(--text);
+      }
+      ul {
+        padding-left: 1.2rem;
+        margin: 0.5rem 0;
+      }
+      li {
+        margin-bottom: 0.35rem;
+      }
+      .figure {
+        margin: 1.25rem 0;
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        overflow: hidden;
+        background: #ffffff;
+      }
+      .figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .figure figcaption {
+        padding: 0.65rem 1rem;
+        background: var(--surface-alt);
+        color: var(--muted);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        border-top: 1px solid var(--border);
+      }
+      .formula {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: 0.75rem;
+        padding: 0.85rem 1rem;
+        margin: 0.75rem 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.85rem;
+        color: var(--text);
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 0.75rem;
+        font-size: 0.86rem;
+      }
+      th, td {
+        text-align: left;
+        padding: 0.65rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+      td {
+        color: var(--text);
+      }
+      td.muted {
+        color: var(--muted);
+      }
+      @media (max-width: 640px) {
+        section {
+          padding: 1.15rem;
+        }
+      }
+      .live-topo {
+        margin: 1.25rem 0;
+        border: 1px solid var(--border);
+        border-radius: 0.9rem;
+        background: var(--surface-alt);
+        overflow: hidden;
+      }
+      .live-topo-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .live-topo-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+      }
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #10b981;
+        box-shadow: 0 0 8px #10b981;
+        animation: pulseLive 1.4s ease-in-out infinite;
+      }
+      @keyframes pulseLive {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.82); }
+      }
+      .live-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .live-btn {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        padding: 0.32rem 0.7rem;
+        border-radius: 0.45rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .live-btn:hover {
+        border-color: var(--accent);
+      }
+      .live-svg-wrap {
+        padding: 0.75rem 1rem 0.25rem;
+      }
+      .live-metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.6rem;
+        padding: 0.75rem 1rem 0.9rem;
+        border-top: 1px solid var(--border);
+      }
+      .live-metric {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.55rem 0.7rem;
+      }
+      .live-metric-lbl {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+      .live-metric-val {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-top: 0.15rem;
+      }
+      .live-scrubber {
+        padding: 0 1rem 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+      .live-scrubber input[type='range'] {
+        flex: 1;
+        min-width: 0;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+      #simSliderVal {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      @media (max-width: 680px) {
+        .live-metrics {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        th, td {
+          padding: 0.5rem 0.55rem;
+          font-size: 0.78rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <a href="/#projects" class="btn">← Back to Portfolio</a>
+        <div style="display: flex; gap: 0.5rem;">
+          <button type="button" class="btn" id="themeBtn">Toggle Light / Dark</button>
+        </div>
+      </div>
+
+      <header class="hero">
+        <span class="tag">Wireless Mobile Networks · 3GPP TS 38.331 · MATLAB</span>
+        <h1>Analysis of Handoff in 5G Simulation Architecture under Noise and Interference</h1>
+        <p>
+          Controlled simulation study of 3GPP A3 event-based handoff between two 5G NR base stations (gNodeBs)
+          operating at 3.5 GHz (100 MHz bandwidth), modeling 3GPP Urban Macro (UMa) path loss, directional
+          beamforming, Additive White Gaussian Noise (AWGN), inter-cell interference, hysteresis, and Time-to-Trigger.
+        </p>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="label">Carrier / Bandwidth</div>
+            <div class="val">3.5 GHz · 100 MHz</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Handoff Trigger</div>
+            <div class="val">~530–740 m</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Handoff Delay</div>
+            <div class="val">25–50 ms</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Handoff Success</div>
+            <div class="val">≥ 98% (100%)</div>
+          </div>
+        </div>
+      </header>
+
+      <section>
+        <h2>1. Introduction &amp; Objectives</h2>
+        <p>
+          Maintaining seamless connectivity as User Equipment (UE) moves between 5G base stations (<strong>gNodeBs</strong>)
+          is a core challenge—particularly when directional beamforming, thermal receiver noise (AWGN), and co-channel
+          inter-cell interference from neighboring cells interact. This simulation environment isolates and evaluates
+          handoff stability without requiring physical 5G testbed hardware.
+        </p>
+        <ul>
+          <li>Simulate linear UE mobility between two gNodeBs (<code>x = 0 m</code> to <code>x = 1000 m</code>) at <code>30 km/h</code>.</li>
+          <li>Model Received Signal Strength (RSS) using the <strong>3GPP TR 38.901 UMa</strong> path loss model.</li>
+          <li>Incorporate sectoral beamforming antenna gain (up to <code>15 dBi</code>, <code>65°</code> 3 dB beamwidth).</li>
+          <li>Inject receiver AWGN (<code>NF = 7 dB</code>) and inter-cell interference from the non-serving gNB.</li>
+          <li>Execute the <strong>3GPP TS 38.331 A3 Event</strong> handoff algorithm with <code>3 dB</code> hysteresis and <code>2 s</code> Time-to-Trigger (TTT).</li>
+          <li>Evaluate SNR, SINR, Shannon throughput, packet loss rate, handoff delay, and handoff success rate.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. System Architecture &amp; Network Topology</h2>
+        <p>
+          The simulation models one mobile User Equipment node traversing a straight-line trajectory between
+          <strong>gNB1</strong> (serving cell at <code>x = 0 m</code>) and <strong>gNB2</strong> (target cell at
+          <code>x = 1000 m</code>) over <code>120 seconds</code> at <code>8.33 m/s</code> (<code>1 s</code> time step),
+          passing through an overlap zone where both signals are receivable.
+        </p>
+
+        <div class="live-topo" id="liveTopoWidget">
+          <div class="live-topo-head">
+            <div class="live-topo-title">
+              <span class="live-dot"></span>
+              Live 5G A3-Event Topology Simulation
+            </div>
+            <div class="live-controls">
+              <button type="button" class="live-btn" id="simPlayBtn">Pause</button>
+              <button type="button" class="live-btn" id="simResetBtn">Reset (0 m)</button>
+            </div>
+          </div>
+
+          <div class="live-svg-wrap">
+            <svg viewBox="0 0 800 225" style="width: 100%; height: auto; display: block;" role="img" aria-label="Live 5G A3-Event Handoff Topology Animation">
+              <defs>
+                <radialGradient id="gnb1Zone" cx="0%" cy="50%" r="85%">
+                  <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#14b8a6" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="gnb2Zone" cx="100%" cy="50%" r="85%">
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Coverage Cones -->
+              <rect x="70" y="18" width="460" height="175" rx="12" fill="url(#gnb1Zone)" />
+              <rect x="270" y="18" width="460" height="175" rx="12" fill="url(#gnb2Zone)" />
+
+              <!-- Overlap Zone & 530m Trigger -->
+              <rect x="380" y="20" width="100" height="170" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.28)" stroke-dasharray="4 4" />
+              <text x="430" y="34" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="10">OVERLAP ZONE</text>
+              <line x1="419.8" y1="40" x2="419.8" y2="188" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 3" />
+              <text x="424" y="54" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="9.5">A3 Trigger ≈ 530 m (+3 dB Hyst, 2s TTT)</text>
+
+              <!-- RF Rings gNB1 -->
+              <circle cx="70" cy="115" r="24" fill="none" stroke="#14b8a6" stroke-opacity="0.35">
+                <animate attributeName="r" values="24;110" dur="2.2s" repeatCount="indefinite" />
+                <animate attributeName="stroke-opacity" values="0.45;0" dur="2.2s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="70" cy="115" r="24" fill="none" stroke="#14b8a6" stroke-opacity="0.35">
+                <animate attributeName="r" values="24;110" dur="2.2s" begin="1.1s" repeatCount="indefinite" />
+                <animate attributeName="stroke-opacity" values="0.45;0" dur="2.2s" begin="1.1s" repeatCount="indefinite" />
+              </circle>
+
+              <!-- RF Rings gNB2 -->
+              <circle cx="730" cy="115" r="24" fill="none" stroke="#f59e0b" stroke-opacity="0.35">
+                <animate attributeName="r" values="24;110" dur="2.2s" repeatCount="indefinite" />
+                <animate attributeName="stroke-opacity" values="0.45;0" dur="2.2s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="730" cy="115" r="24" fill="none" stroke="#f59e0b" stroke-opacity="0.35">
+                <animate attributeName="r" values="24;110" dur="2.2s" begin="1.1s" repeatCount="indefinite" />
+                <animate attributeName="stroke-opacity" values="0.45;0" dur="2.2s" begin="1.1s" repeatCount="indefinite" />
+              </circle>
+
+              <!-- Highway Trajectory Track 0m to 1000m (x=70 to x=730) -->
+              <rect x="44" y="156" width="712" height="28" rx="6" fill="rgba(15,23,42,0.55)" stroke="rgba(148,163,184,0.28)" stroke-width="1" />
+              <line x1="60" y1="170" x2="740" y2="170" stroke="rgba(226,232,240,0.45)" stroke-width="1.5" stroke-dasharray="10 8" />
+              <text x="70" y="206" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">0 m</text>
+              <text x="400" y="206" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">500 m (Midpoint)</text>
+              <text x="730" y="206" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">1000 m</text>
+
+              <!-- gNB1 Node -->
+              <g>
+                <rect x="44" y="88" width="52" height="54" rx="10" fill="rgba(20,184,166,0.16)" stroke="#14b8a6" stroke-width="1.6" />
+                <text x="70" y="112" text-anchor="middle" fill="#14b8a6" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">gNB1</text>
+                <text x="70" y="128" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">3.5 GHz</text>
+              </g>
+
+              <!-- gNB2 Node -->
+              <g>
+                <rect x="704" y="88" width="52" height="54" rx="10" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="1.6" />
+                <text x="730" y="112" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">gNB2</text>
+                <text x="730" y="128" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">3.5 GHz</text>
+              </g>
+
+              <!-- Active RF Link Line (updated by JS) -->
+              <line id="simActiveBeam" x1="70" y1="115" x2="70" y2="156" stroke="#14b8a6" stroke-width="2.5" stroke-dasharray="6 4" />
+              <line id="simNeighborBeam" x1="730" y1="115" x2="70" y2="156" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.35" stroke-dasharray="3 4" />
+
+              <!-- Moving 5G Car UE Node (updated by JS) -->
+              <g id="simUeGroup" transform="translate(70, 168)">
+                <ellipse cx="0" cy="-2" rx="28" ry="15" fill="#14b8a6" fill-opacity="0.16" id="simUeHalo" />
+                <!-- Roof 5G Antenna -->
+                <line x1="-2" y1="-12" x2="-2" y2="-18" stroke="var(--text)" stroke-width="1.5" />
+                <circle cx="-2" cy="-19" r="3" fill="#14b8a6" id="simUeCore" />
+                <!-- Headlight Beam -->
+                <polygon points="22,-3 44,-9 44,5 22,1" fill="#fde68a" fill-opacity="0.22" />
+                <!-- Sedan Body -->
+                <path d="M-21,2 L-21,-5 L-13,-6 L-7,-13 L8,-13 L15,-6 L22,-4 L22,2 Z" fill="#0f172a" stroke="#14b8a6" stroke-width="1.8" id="simCarBody" />
+                <!-- Windows -->
+                <path d="M-11,-6 L-6,-11 L7,-11 L12,-6 Z" fill="#38bdf8" fill-opacity="0.35" />
+                <!-- Wheels -->
+                <circle cx="-12" cy="3" r="4.2" fill="#020617" stroke="#94a3b8" stroke-width="1.5" />
+                <circle cx="12" cy="3" r="4.2" fill="#020617" stroke="#94a3b8" stroke-width="1.5" />
+                <text id="simUeDistTag" y="-26" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">UE Car · 0 m</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="live-scrubber">
+            <span>Position:</span>
+            <input type="range" id="simSlider" min="0" max="1000" step="2" value="0" />
+            <span id="simSliderVal">0 m / 1000 m</span>
+          </div>
+
+          <div class="live-metrics">
+            <div class="live-metric">
+              <div class="live-metric-lbl">Serving Cell</div>
+              <div class="live-metric-val" id="simServingVal" style="color: #14b8a6;">gNB1 (30 dBm)</div>
+            </div>
+            <div class="live-metric">
+              <div class="live-metric-lbl">RSS (gNB1 / gNB2)</div>
+              <div class="live-metric-val" id="simRssVal">-52.1 / -78.4 dBm</div>
+            </div>
+            <div class="live-metric">
+              <div class="live-metric-lbl">SINR · Rate</div>
+              <div class="live-metric-val" id="simSinrVal">14.2 dB · 215 Mbps</div>
+            </div>
+            <div class="live-metric">
+              <div class="live-metric-lbl">A3 Event State</div>
+              <div class="live-metric-val" id="simStateVal">Connected · Monitoring</div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="figure">
+          <img src="/assets/projects/wmn-topology.png" alt="5G Network Topology and RSS Crossover Diagram" />
+          <figcaption>
+            Network Topology &amp; Signal Strength Crossover: gNB1 (serving) vs gNB2 (target) across 0–1000 m with overlap threshold (-60 dBm) and handover trigger region.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Node</th>
+              <th>Type</th>
+              <th>Position</th>
+              <th>Transmit Power</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>gNB1</strong></td>
+              <td>5G Base Station</td>
+              <td><code>x = 0 m</code></td>
+              <td><code>30 dBm</code> (1 W)</td>
+              <td class="muted">Initial serving cell</td>
+            </tr>
+            <tr>
+              <td><strong>gNB2</strong></td>
+              <td>5G Base Station</td>
+              <td><code>x = 1000 m</code></td>
+              <td><code>30 dBm</code> (1 W)</td>
+              <td class="muted">Target handoff cell</td>
+            </tr>
+            <tr>
+              <td><strong>UE</strong></td>
+              <td>User Equipment</td>
+              <td><code>0 → 1000 m</code></td>
+              <td><code>0 dBi</code> (omni Rx)</td>
+              <td class="muted">Mobile client (30 km/h, 120 s)</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>3. Mathematical Channel &amp; Signal Models</h2>
+
+        <h3>3.1 3GPP Urban Macro (UMa) Path Loss (TR 38.901)</h3>
+        <div class="formula">PL(d) = 28.0 + 22 · log₁₀(d) + 20 · log₁₀(f_c)   [dB],   f_c = 3.5 GHz, d ≥ 1 m</div>
+
+        <h3>3.2 Received Signal Strength &amp; Directional Beamforming</h3>
+        <div class="formula">RSS(d) = P_tx + G_tx(θ) + G_rx − PL(d)   [dBm]</div>
+        <div class="formula">G_beam(θ) = G_max − 12 · (θ / θ_3dB)²   [dBi],   G_max = 15 dBi, θ_3dB = 65°</div>
+        <p>When UE angle exceeds the beam boundary, beam switching incurs a <code>5 ms</code> alignment delay.</p>
+
+        <h3>3.3 Thermal Noise (AWGN), Inter-Cell Interference &amp; SINR</h3>
+        <div class="formula">N_dBm = −174 + 10 · log₁₀(B) + NF ≈ −87 dBm   (B = 100 MHz, NF = 7 dB)</div>
+        <div class="formula">(I + N)_dBm = 10 · log₁₀(10^(N/10) + 10^(I/10)),   SINR = RSS − (I + N)   [dB]</div>
+
+        <h3>3.4 Theoretical Throughput (Shannon Capacity)</h3>
+        <div class="formula">C = B · log₂(1 + 10^(SINR_dB / 10))   [bps]</div>
+      </section>
+
+      <section>
+        <h2>4. A3-Event Handoff Algorithm (3GPP TS 38.331)</h2>
+        <p>
+          An A3 event triggers only when the neighboring gNB exceeds the serving gNB by a <strong>3 dB Hysteresis Margin</strong>
+          continuously for a <strong>2-second Time-to-Trigger (TTT)</strong> window, eliminating ping-pong handoffs caused by
+          instantaneous AWGN fluctuations.
+        </p>
+
+        <div class="formula">Trigger Condition:  RSS_neighbor &gt; RSS_serving + Hysteresis (3 dB) + Offset</div>
+
+        <figure class="figure">
+          <img src="/assets/projects/wmn-handoff-flowchart.png" alt="A3-Event Handoff Decision Flowchart" />
+          <figcaption>
+            A3-Event Handoff Decision Flowchart: continuous Δt RSS measurement, Hysteresis check, 2 s TTT counter, and serving gNB switch.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Algorithm Parameter</th>
+              <th>Default Value</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SINR Threshold</td>
+              <td><code>−3 dB</code></td>
+              <td class="muted">Minimum acceptable SINR before connection drop</td>
+            </tr>
+            <tr>
+              <td>Hysteresis Margin</td>
+              <td><code>3 dB</code></td>
+              <td class="muted">Prevents ping-pong switching in overlap region</td>
+            </tr>
+            <tr>
+              <td>Time-to-Trigger (TTT)</td>
+              <td><code>2 seconds</code></td>
+              <td class="muted">Condition must hold continuously prior to handover</td>
+            </tr>
+            <tr>
+              <td>Beam Alignment Delay</td>
+              <td><code>5 ms</code></td>
+              <td class="muted">Penalty when switching directional gNB beam</td>
+            </tr>
+            <tr>
+              <td>Handoff Execution Delay</td>
+              <td><code>20 ms</code></td>
+              <td class="muted">RRC reconfiguration + random access procedure</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>5. Expected Simulation Results &amp; Visualizations</h2>
+        <p>
+          Under default sub-6 GHz n78 simulation parameters (<code>plot_results.m</code>), the simulation generates six core analytical plots:
+          <strong>RSS vs Distance</strong>, <strong>SINR vs Time</strong>, <strong>Throughput vs Time</strong>,
+          <strong>Handoff Trigger Visualization</strong>, <strong>Noise Figure Impact (5 / 7 / 10 dB)</strong>, and
+          <strong>Inter-Cell Interference Shift</strong>.
+        </p>
+        <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Performance Outcome</th>
+              <th>Expected Result</th>
+              <th>Condition / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Handoff Trigger Location</td>
+              <td><code>≈ 530 m</code> (beyond midpoint)</td>
+              <td class="muted">Shifted by 3 dB hysteresis margin</td>
+            </tr>
+            <tr>
+              <td>SINR at Handoff</td>
+              <td><code>2 – 5 dB</code></td>
+              <td class="muted">Minimum SINR during overlap transition</td>
+            </tr>
+            <tr>
+              <td>Throughput Dip</td>
+              <td><code>10 – 30%</code> reduction</td>
+              <td class="muted">During 20 ms RRC execution window</td>
+            </tr>
+            <tr>
+              <td>Total Handoff Delay</td>
+              <td><code>25 – 50 ms</code></td>
+              <td class="muted">Beam align (5 ms) + RRC (20 ms) + margin</td>
+            </tr>
+            <tr>
+              <td>Packet Loss Rate</td>
+              <td><code>&lt; 2%</code></td>
+              <td class="muted">Normal inter-cell interference</td>
+            </tr>
+            <tr>
+              <td>Handoff Success Rate</td>
+              <td><code>≥ 98% (up to 100%)</code></td>
+              <td class="muted">Default parameters without blockage</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>6. Limitations &amp; Future Extensions</h2>
+        <ul>
+          <li><strong>Multipath Fading &amp; mmWave:</strong> Extend beyond AWGN-only 3.5 GHz models to Rayleigh/Rician fading and 28/60 GHz mmWave blockage.</li>
+          <li><strong>Dual Connectivity &amp; Multi-UE:</strong> Simulate simultaneous connection to two gNBs, Random Waypoint mobility, and multi-UE resource scheduling.</li>
+          <li><strong>ML-Based Handoff Prediction:</strong> Train LSTM or Q-learning predictors to anticipate A3 triggers ahead of rapid SINR drops.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. References</h2>
+        <ul>
+          <li>3GPP TS 38.331 V17.0.0 — NR Radio Resource Control (RRC) Protocol Specification.</li>
+          <li>3GPP TR 38.901 V17.0.0 — Channel Model for Frequencies from 0.5 to 100 GHz.</li>
+          <li>Dahlman, E., Parkvall, S., &amp; Sköld, J. (2021). <em>5G NR: The Next Generation Wireless Access Technology</em>. Academic Press.</li>
+          <li>Rappaport, T. S. (2002). <em>Wireless Communications: Principles and Practice</em>. Prentice Hall.</li>
+        </ul>
+      </section>
+    </div>
+
+    <script>
+      const btn = document.getElementById('themeBtn');
+      const saved = localStorage.getItem('ph-portfolio-theme');
+      if (saved === 'light') document.body.classList.add('light');
+      btn.addEventListener('click', () => {
+        document.body.classList.toggle('light');
+        localStorage.setItem(
+          'ph-portfolio-theme',
+          document.body.classList.contains('light') ? 'light' : 'dark'
+        );
+      });
+
+      (function initLiveTopology() {
+        const ueGroup = document.getElementById('simUeGroup');
+        const ueCore = document.getElementById('simUeCore');
+        const ueHalo = document.getElementById('simUeHalo');
+        const ueDistTag = document.getElementById('simUeDistTag');
+        const activeBeam = document.getElementById('simActiveBeam');
+        const neighborBeam = document.getElementById('simNeighborBeam');
+        const slider = document.getElementById('simSlider');
+        const sliderVal = document.getElementById('simSliderVal');
+        const servingEl = document.getElementById('simServingVal');
+        const rssEl = document.getElementById('simRssVal');
+        const sinrEl = document.getElementById('simSinrVal');
+        const stateEl = document.getElementById('simStateVal');
+        const playBtn = document.getElementById('simPlayBtn');
+        const resetBtn = document.getElementById('simResetBtn');
+        if (!ueGroup || !slider) return;
+
+        let posMeters = 80;
+        let playing = true;
+        let lastTs = 0;
+
+        function computeRss(distM) {
+          const d = Math.max(distM, 25);
+          const pl = 32.4 + 20 * Math.log10(3.5) + 30 * Math.log10(d);
+          return 30 + 15 - pl;
+        }
+
+        function render(xM) {
+          const clamped = Math.max(0, Math.min(1000, xM));
+          const svgX = 70 + (clamped / 1000) * 660;
+          const d1 = Math.hypot(clamped, 25);
+          const d2 = Math.hypot(1000 - clamped, 25);
+          const rss1 = computeRss(d1);
+          const rss2 = computeRss(d2);
+          const handedOver = clamped >= 530;
+          const tttZone = clamped >= 510 && clamped < 530;
+          const rrcWindow = clamped >= 530 && clamped <= 548;
+
+          const servColor = handedOver ? '#f59e0b' : '#14b8a6';
+          const neighColor = handedOver ? '#14b8a6' : '#f59e0b';
+          const servX = handedOver ? 730 : 70;
+          const neighX = handedOver ? 70 : 730;
+
+          ueGroup.setAttribute('transform', `translate(${svgX.toFixed(1)}, 168)`);
+          ueCore.setAttribute('fill', servColor);
+          ueHalo.setAttribute('fill', servColor);
+          const carBody = document.getElementById('simCarBody');
+          if (carBody) carBody.setAttribute('stroke', servColor);
+          ueDistTag.textContent = `UE Car · ${Math.round(clamped)} m`;
+
+          activeBeam.setAttribute('x1', String(servX));
+          activeBeam.setAttribute('y1', '115');
+          activeBeam.setAttribute('x2', (svgX - 2).toFixed(1));
+          activeBeam.setAttribute('y2', '149');
+          activeBeam.setAttribute('stroke', servColor);
+
+          neighborBeam.setAttribute('x1', String(neighX));
+          neighborBeam.setAttribute('y1', '115');
+          neighborBeam.setAttribute('x2', (svgX - 2).toFixed(1));
+          neighborBeam.setAttribute('y2', '149');
+          neighborBeam.setAttribute('stroke', neighColor);
+
+          const servRss = Math.max(rss1, rss2);
+          const intfRss = Math.min(rss1, rss2);
+          const noiseMw = Math.pow(10, -8.7);
+          const sinrLinear = Math.pow(10, servRss / 10) / (Math.pow(10, intfRss / 10) + noiseMw);
+          const sinrDb = 10 * Math.log10(Math.max(sinrLinear, 1.05));
+          const baseMbps = 100 * Math.log2(1 + sinrLinear) * (rrcWindow ? 0.8 : 1);
+
+          slider.value = String(Math.round(clamped));
+          sliderVal.textContent = `${Math.round(clamped)} m / 1000 m`;
+          servingEl.textContent = handedOver ? 'gNB2 (Target → Serving)' : 'gNB1 (Serving)';
+          servingEl.style.color = servColor;
+          rssEl.textContent = `${rss1.toFixed(1)} / ${rss2.toFixed(1)} dBm`;
+          sinrEl.textContent = `${sinrDb.toFixed(1)} dB · ${Math.round(baseMbps)} Mbps`;
+
+          if (rrcWindow) {
+            stateEl.textContent = 'A3 Handover Executing (20 ms)';
+            stateEl.style.color = '#10b981';
+          } else if (tttZone) {
+            stateEl.textContent = 'A3 Hysteresis Met · TTT (2 s)';
+            stateEl.style.color = '#f59e0b';
+          } else if (handedOver) {
+            stateEl.textContent = 'Handover Complete (100%)';
+            stateEl.style.color = '#10b981';
+          } else {
+            stateEl.textContent = 'Connected · Monitoring A3';
+            stateEl.style.color = 'var(--text)';
+          }
+        }
+
+        function tick(ts) {
+          if (!lastTs) lastTs = ts;
+          const dt = (ts - lastTs) / 1000;
+          lastTs = ts;
+          if (playing) {
+            posMeters += dt * 78;
+            if (posMeters > 1000) posMeters = 0;
+            render(posMeters);
+          }
+          requestAnimationFrame(tick);
+        }
+
+        slider.addEventListener('input', (e) => {
+          playing = false;
+          playBtn.textContent = 'Play';
+          posMeters = Number(e.target.value);
+          render(posMeters);
+        });
+
+        playBtn.addEventListener('click', () => {
+          playing = !playing;
+          playBtn.textContent = playing ? 'Pause' : 'Play';
+        });
+
+        resetBtn.addEventListener('click', () => {
+          posMeters = 0;
+          render(posMeters);
+        });
+
+        render(posMeters);
+        requestAnimationFrame(tick);
+      })();
+    </script>
+  </body>
+</html>

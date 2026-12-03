@@ -1,0 +1,611 @@
+export const PROFILE = {
+  initials: 'PH',
+  name: 'Prasad Vishwanath Huddar',
+  shortName: 'Prasad Huddar',
+  role: 'Software Engineer & AI/ML Researcher',
+  rolesCycle: [
+    'Deep Learning & NLP Researcher',
+    'Full-Stack Cloud Engineer',
+    'Computer Vision & ONDC Builder',
+  ],
+  bio:
+    'I’m a Computer Science & Engineering student at KLE Technological University (BVB), Hubballi, exploring the intersection of Artificial Intelligence, Machine Learning, and Software Engineering. I enjoy building intelligent applications, experimenting with emerging technologies, and developing efficient solutions to real-world problems.',
+  location: 'Hubli, Karnataka, India',
+  email: 'prasadhuddar3021@gmail.com',
+  phone: '+91 7676451637',
+  github: 'https://github.com/Prasad-Huddar',
+  linkedin: 'https://www.linkedin.com/in/prasad-huddar18',
+  drivendata: 'https://www.drivendata.org/users/Prasad-Huddar/',
+  resumePath: '/Prasad_Huddar_Resume.pdf',
+};
+
+export const HERO_HIGHLIGHTS = [
+  {
+    id: 'ieee',
+    tone: 'teal',
+    value: '1',
+    label: 'IEEE Xplore paper (INSECT 2026)',
+    href: '#achievements',
+  },
+  {
+    id: 'accuracy',
+    tone: 'rose',
+    value: '88.56%',
+    label: 'Accuracy on IMDb short-text MLP (0.885 F1)',
+    href: '#projects',
+  },
+  {
+    id: 'drivendata',
+    tone: 'emerald',
+    value: '61st',
+    label: 'DrivenData global rank out of 8,535 (0.8639 AUROC)',
+    href: '#achievements',
+  },
+  {
+    id: 'nptel',
+    tone: 'amber',
+    value: '94%',
+    label: 'NPTEL Elite HCI score (25/25 assignments)',
+    href: '#achievements',
+  },
+];
+
+export const EDUCATION = [
+  {
+    institution: 'KLE Technological University (BVB)',
+    degree: 'B.E., Computer Science & Engineering',
+    location: 'Hubli, Karnataka',
+    period: '2024 – 2027',
+    status: 'Pursuing',
+    highlights: [
+      'Focus on Artificial Intelligence, Machine Learning, Full-Stack Systems, and Cloud Computing',
+      'Published IEEE INSECT 2026 research paper on short-text sentiment classification',
+    ],
+  },
+  {
+    institution: 'Government Polytechnic',
+    degree: 'Diploma, Computer Science & Engineering',
+    location: 'Karnataka',
+    period: '2021 – 2024',
+    status: 'Completed',
+    highlights: [
+      'Core foundations in programming, data structures, databases, and software engineering',
+      'Completed Cloud Computing Technology internship at UltiSmart Infotech LLP',
+    ],
+  },
+  {
+    institution: 'Swami Vivekanand International Public School',
+    degree: 'Secondary School (C.B.S.E)',
+    location: 'Karnataka',
+    period: 'Completed 2021',
+    status: 'Completed',
+    highlights: [],
+  },
+];
+
+export const SKILL_GROUPS = [
+  {
+    category: 'Languages',
+    items: ['C++', 'Python', 'SQL', 'Java (OOPs)', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
+  },
+  {
+    category: 'AI / ML & Vision',
+    items: [
+      'Machine Learning',
+      'Deep Learning',
+      'Transformers',
+      'TensorFlow',
+      'NLP',
+      'TF-IDF',
+      'YOLO',
+      'COCO-SSD',
+      'MobileNet',
+      'Computer Vision',
+      'PaddleOCR',
+    ],
+  },
+  {
+    category: 'Web & Frameworks',
+    items: ['React', 'Node.js', 'Express.js', 'Tailwind CSS', 'REST APIs', 'JWT'],
+  },
+  {
+    category: 'Databases',
+    items: ['PostgreSQL', 'MongoDB', 'Supabase'],
+  },
+  {
+    category: 'Cloud & DevOps',
+    items: ['AWS', 'Docker', 'Jenkins', 'Kubernetes', 'Cloud Computing', 'Vercel', 'CI/CD Fundamentals'],
+  },
+  {
+    category: 'Tools & Soft Skills',
+    items: [
+      'Git',
+      'GitHub',
+      'Streamlit',
+      'Postman',
+      'Problem Solving',
+      'Teamwork',
+      'Leadership',
+      'Communication',
+      'Time Management',
+      'Technical Documentation',
+    ],
+  },
+];
+
+export const EXPERIENCES = [
+  {
+    id: 'infosys',
+    organization: 'Infosys',
+    role: 'Industry Project Experience — ONDC AI Onboarding',
+    type: 'Industry Project',
+    location: 'India',
+    period: '2025',
+    summary:
+      'Engineered an AI-powered ONDC Auto-Onboarder for MSMEs to automate seller onboarding from raw documents and product imagery to compliant catalog payloads.',
+    bullets: [
+      'Developed an AI-powered ONDC Auto-Onboarder for MSMEs automating document extraction, product detection, catalog generation, and compliance workflows.',
+      'Integrated PaddleOCR for structured document extraction alongside YOLOv8, COCO-SSD, and MobileNet for multi-model computer vision product detection.',
+      'Implemented ONDC taxonomy mapping, compliance validation, BPP configuration, and end-to-end Sandbox API testing.',
+    ],
+    stack: ['PaddleOCR', 'YOLOv11', 'SigLIP', 'COCO-SSD', 'MobileNetV2', 'ONDC BPP', 'Beckn v1.2.0'],
+    githubUrl: 'https://github.com/Prasad-Huddar/ONDC-Auto-Onboarding-for-MSMEs',
+    liveUrl: 'https://ondcformsme.vercel.app/',
+  },
+  {
+    id: 'ultismart',
+    organization: 'UltiSmart Infotech LLP',
+    role: 'Cloud Computing Technology Intern',
+    type: 'Internship',
+    location: 'Mysore, Karnataka',
+    period: 'Jan 2024 – Apr 2024',
+    summary:
+      'Applied cloud virtualization, storage, networking, and deployment workflows while building and shipping TripNest, a full-stack MERN travel platform.',
+    bullets: [
+      'Gained hands-on experience in cloud computing, virtualization, cloud storage, networking, and application deployment.',
+      'Developed and deployed TripNest, a full-stack MERN travel platform built with React, Node.js, Express.js, and MongoDB.',
+      'Implemented REST APIs, JWT authentication, Tailwind CSS responsive UI, and Axios client integration, deploying to Vercel.',
+    ],
+    stack: ['Cloud Computing', 'React', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Tailwind CSS', 'Vercel'],
+    githubUrl: 'https://github.com/Prasad-Huddar/Trip-Nest',
+    liveUrl: 'https://tripnest-explore.vercel.app/',
+  },
+];
+
+export const FEATURED_PROJECTS = [
+  {
+    id: 'sentiment-classification',
+    accent: 'rose',
+    title: 'Perceptron-Based Multi-Layer Network for Sentiment Classification',
+    shortTitle: 'Sentiment Classification',
+    subtitle: 'Deep Learning · NLP · IEEE INSECT 2026',
+    category: 'AI / ML & Research',
+    badge: 'Published IEEE 2026',
+    year: '2026',
+    summary:
+      'CPU-efficient 3-hidden-layer MLP with 30,000-dim sublinear TF-IDF (1,2)-gram features for binary sentiment classification across 50,000 IMDb reviews.',
+    highlights: [
+      'Architecture: 30,000-dim TF-IDF → 1024 GELU (Dropout 0.38) → 512 GELU (0.38) → 256 GELU (0.304) → 1 Sigmoid.',
+      'Optimization: Kaiming initialization, AdamW with weight decay, warmup + cosine annealing, and early stopping.',
+      'Evaluation: 88.56% accuracy, 0.889 precision, 0.880 recall, and 0.885 F1-score using CPU-only computation.',
+    ],
+    metrics: [
+      { label: 'accuracy', value: '88.56%' },
+      { label: 'f1-score', value: '0.885' },
+      { label: 'precision', value: '0.889' },
+      { label: 'recall', value: '0.880' },
+    ],
+    pipelineSteps: [
+      { title: 'IMDb Corpus', sub: '50k reviews (20k/5k/25k)' },
+      { title: 'TF-IDF (1,2)', sub: '30k sublinear features' },
+      { title: '3-Layer MLP', sub: '1024 / 512 / 256 GELU' },
+      { title: 'AdamW + Cosine', sub: 'Dropout + Early Stop' },
+      { title: 'Sigmoid BCE', sub: 'CPU-only inference' },
+    ],
+    stack: ['Python', 'Machine Learning', 'NLP', 'TF-IDF', 'GELU', 'AdamW', 'CPU-Only'],
+    githubUrl: 'https://github.com/Prasad-Huddar',
+    paperUrl: 'https://ieeexplore.ieee.org/document/11663835',
+    diagram: '/assets/projects/sentiment-architecture.jpg',
+    diagramCaption:
+      'IEEE INSECT 2026 Architecture: Data Preprocessing → 3-Layer GELU MLP → AdamW & Cosine Annealing',
+  },
+  {
+    id: 'ondc-auto-onboarder',
+    accent: 'amber',
+    title: 'ONDC Auto-Onboarder for MSMEs',
+    shortTitle: 'ONDC Auto-Onboarder',
+    subtitle: 'Computer Vision · OCR · Infosys Industry Project',
+    category: 'Computer Vision',
+    badge: 'Infosys 2025',
+    year: '2025',
+    summary:
+      'Automates ONDC seller onboarding from weeks to hours across Document KYC OCR, a 4-tier hybrid visual catalog pipeline, NIC-2004 taxonomy & compliance auto-fix, one-click BPP generation, and live Beckn v1.2.0 API testing.',
+    highlights: [
+      'Document KYC OCR: PaddleOCR (PP-OCRv5) + pypdfium2 with Gemini/OpenAI fallback extracts & validates GSTIN, PAN, Udyam, IFSC, and bank details.',
+      '4-Tier Vision Catalog: YOLOv11 → Cloud Vision → SigLIP (109+ Indian retail classes) → TensorFlow.js (coco-ssd + MobileNetV2) with perceptual color extraction.',
+      'BPP & Beckn Testing: NIC-2004 (ONDC:RET10–RET18) taxonomy + HSN/GST compliance auto-fix, Ed25519/X25519 BPP generation, and 6-step Beckn flow.',
+    ],
+    metrics: [
+      { label: 'ocr engine', value: 'PaddleOCR v5' },
+      { label: 'vision tiers', value: 'YOLOv11 + SigLIP' },
+      { label: 'protocol', value: 'Beckn v1.2.0' },
+    ],
+    interactiveModes: [
+      {
+        id: 'ocr',
+        label: 'Document KYC OCR',
+        desc: 'PaddleOCR PP-OCRv5 + pypdfium2 extracts and validates GSTIN, PAN, Udyam, IFSC, and bank metadata into business profiles.',
+        activeStage: 0,
+      },
+      {
+        id: 'vision',
+        label: '4-Tier Vision Catalog',
+        desc: 'Hybrid YOLOv11, Cloud Vision, SigLIP (109+ Indian retail classes), and coco-ssd/MobileNetV2 detect SKUs and colors.',
+        activeStage: 1,
+      },
+      {
+        id: 'taxonomy',
+        label: 'Taxonomy & Compliance',
+        desc: 'Maps items to NIC-2004 / ONDC:RET10–RET18 with HSN & GST rates and runs one-click AI compliance auto-fix.',
+        activeStage: 2,
+      },
+      {
+        id: 'sandbox',
+        label: 'BPP & Beckn Flow',
+        desc: 'Synthesizes Ed25519/X25519 keys, OpenAPI 3.0.3 specs, and tests the 6-step Beckn flow (search → select → init → confirm → status → track).',
+        activeStage: 3,
+      },
+    ],
+    pipelineSteps: [
+      { title: 'Document KYC OCR', sub: 'PaddleOCR PP-OCRv5 · GSTIN/PAN/IFSC' },
+      { title: '4-Tier Vision Catalog', sub: 'YOLOv11 · SigLIP · MobileNetV2' },
+      { title: 'Taxonomy & Compliance', sub: 'NIC-2004 · HSN/GST Auto-Fix' },
+      { title: 'BPP & Beckn v1.2.0', sub: 'Ed25519 Keys · 6-Step API Test' },
+    ],
+    stack: ['PaddleOCR', 'YOLOv11', 'SigLIP', 'COCO-SSD', 'MobileNetV2', 'Supabase', 'Beckn v1.2.0'],
+    githubUrl: 'https://github.com/Prasad-Huddar/ONDC-Auto-Onboarding-for-MSMEs',
+    liveUrl: 'https://ondcformsme.vercel.app/',
+    diagram: '/assets/projects/ondc-architecture.svg',
+    diagramCaption:
+      'ONDC Auto-OnBoarder System Architecture: Vercel Frontend, Express Backend, PaddleOCR & 4-Tier Vision, Supabase PostgreSQL',
+  },
+  {
+    id: 'pothole-detection',
+    accent: 'teal',
+    title: 'ROADVISION AI — Pothole Detection & Risk Monitoring',
+    shortTitle: 'Pothole Detection',
+    subtitle: 'Computer Vision · FastAPI · ByteTrack · Recent Build',
+    category: 'Computer Vision',
+    badge: 'Recent · 2026',
+    year: '2026',
+    summary:
+      'Full-stack AI road infrastructure monitoring platform detecting potholes across images and dashcam videos using custom-trained YOLO11m, multi-scale tiling + CLAHE contrast boost, ByteTrack tracking, visual severity assessment, and Pavement Condition Index (PCI) scoring.',
+    highlights: [
+      'Custom YOLO11m Benchmark: Trained on 1,263 images (80 epochs, Tesla T4) and evaluated on 185 independent test images (713 potholes) achieving 80.32% mAP@50, 83.01% Precision, and 28.7 ms (~35 FPS) inference.',
+      'Multi-Scale & ByteTrack: Combines 640/896/1024px multi-scale + 2×2 tiled passes with CLAHE enhancement and ByteTrack (IoU ≥ 0.45 / IoM ≥ 0.65) deduplication.',
+      'Risk & Reporting Suite: Generates Small/Medium/Large severity tiers, 0–100 PCI road condition verdicts (Good/Moderate/Bad), thermal risk heatmaps, and CSV/PDF reports.',
+    ],
+    metrics: [
+      { label: 'mAP@50 (test)', value: '80.32%' },
+      { label: 'precision', value: '83.01%' },
+      { label: 'inference', value: '28.7 ms' },
+    ],
+    stack: ['React 19', 'TypeScript', 'FastAPI', 'YOLO11m', 'ByteTrack', 'OpenCV', 'Tailwind CSS'],
+    githubUrl: 'https://github.com/Prasad-Huddar/Pothole-Detection',
+    liveUrl: 'https://potholeiqai.vercel.app/',
+    diagram: '/assets/projects/roadvision-architecture.jpg',
+    diagramCaption:
+      'ROADVISION AI 6-Layer System Architecture: Acquisition → Multi-Scale Preprocessing → YOLO11m → ByteTrack → Severity/PCI → FastAPI + React UI',
+  },
+  {
+    id: 'wmn-5g-handoff',
+    accent: 'cyan',
+    title: '5G A3-Event Handoff Simulation',
+    shortTitle: '5G A3 Handoff',
+    subtitle: 'Wireless · MATLAB · 3GPP TS 38.331',
+    category: 'Networking & Systems',
+    badge: 'Wireless & MATLAB',
+    year: '2026',
+    heroStat: { value: '100%', label: 'handoff success under AWGN & interference' },
+    summary:
+      'Simulation of 3GPP TS 38.331 A3 event-based handoff across 5G NR gNodeBs with UMa path loss, beamforming, AWGN, and 3 dB / 2 s TTT hysteresis.',
+    highlights: [
+      'Network Topology: Linear UE traversal (0 → 1000 m at 30 km/h over 120 s) between gNB1 (30 dBm) and gNB2 (30 dBm) through an overlap threshold zone.',
+      'Channel & Beamforming Models: 3GPP TR 38.901 UMa path loss, 15 dBi sectoral beamforming (65° 3 dB width), thermal AWGN (NF = 7 dB, −87 dBm), and co-channel ICI.',
+      'A3 Handoff & Metrics: 3 dB hysteresis + 2 s TTT eliminating ping-pong switching, achieving 25–50 ms handoff delay, 2–5 dB min SINR, < 2% packet loss, and ≥ 98–100% success.',
+    ],
+    metrics: [
+      { label: 'carrier', value: '3.5 GHz n78' },
+      { label: 'delay', value: '25–50 ms' },
+      { label: 'success', value: '100%' },
+    ],
+    stack: ['MATLAB', '3GPP TS 38.331', '5G NR', 'Beamforming', 'AWGN / SINR'],
+    liveUrl: '/wmn-5g-handoff.html',
+    diagram: '/assets/projects/wmn-topology.png',
+    diagramCaption:
+      '5G Network Topology & RSS Crossover: gNB1 (0 m) to gNB2 (1000 m) with −60 dBm threshold and overlap handover trigger zone.',
+    secondaryDiagram: '/assets/projects/wmn-handoff-flowchart.png',
+    secondaryDiagramCaption:
+      'A3-Event Handoff Decision Flowchart: Δt RSS measurement, 3 dB hysteresis check, and 2 s Time-to-Trigger (TTT) execution.',
+  },
+  {
+    id: 'emotion-aware-generation',
+    accent: 'indigo',
+    title: 'Emotion-Aware Image Generation Pipeline',
+    shortTitle: 'Emotion GenAI',
+    subtitle: 'RoBERTa + Stable Diffusion v1.5 + CLIP',
+    category: 'AI / ML & Research',
+    badge: 'GenAI Pipeline',
+    year: '2026',
+    heroStat: { value: 'CLIP', label: 'semantic-ranked 4-variation diffusion' },
+    summary:
+      'Two-phase NLP-to-Vision pipeline pairing RoBERTa GoEmotions inference with emotion-conditioned Stable Diffusion v1.5 and BLIP/CLIP ranking.',
+    highlights: [
+      'Phase 1 fine-tunes RoBERTa-base on GoEmotions (joy, sadness, anger, fear, neutral) to classify emotional tone and confidence.',
+      'Phase 2 injects predicted emotion & confidence into structured visual prompts for Stable Diffusion v1.5 (4 image variations).',
+      'Captions candidates with BLIP and ranks semantic alignment using CLIP to select the strongest output.',
+    ],
+    metrics: [
+      { label: 'classifier', value: 'RoBERTa' },
+      { label: 'generator', value: 'SD v1.5' },
+      { label: 'rerank', value: 'BLIP + CLIP' },
+    ],
+    stack: ['RoBERTa-base', 'GoEmotions', 'HuggingFace', 'Stable Diffusion v1.5', 'BLIP', 'CLIP'],
+    githubUrl: 'https://github.com/Prasad-Huddar/Emotion-Aware-Image-Generation-using-Gen-AI',
+    diagram: '/assets/projects/emotion-aware-architecture.jpg',
+    diagramCaption:
+      'Two-Phase Pipeline: Phase 1 RoBERTa Fine-tuning → Phase 2 Emotion-Conditioned Generation & CLIP Ranking',
+  },
+  {
+    id: 'irca-platform',
+    accent: 'sky',
+    title: 'IRCA Rehabilitation & Healthcare Discovery',
+    shortTitle: 'IRCA Platform',
+    subtitle: 'Full-Stack · Geospatial · Vercel',
+    category: 'Full-Stack / Web',
+    badge: 'Live Web Platform',
+    year: '2025',
+    heroStat: { value: 'Karnataka', label: 'district-wise healthcare discovery' },
+    summary:
+      'Centralized Karnataka healthcare discovery platform mapping IRCA rehabilitation centers, hospitals, and psychiatrists with interactive district navigation.',
+    highlights: [
+      'Centralized district-wise discovery of IRCA centers, hospitals, and psychiatrists across Karnataka.',
+      'Interactive Leaflet maps with dynamic search, multi-filter sorting, facility profiles, and location navigation.',
+      'Built with reusable TypeScript UI components, accessibility-focused responsive layouts, and optimized Vercel delivery.',
+    ],
+    metrics: [
+      { label: 'coverage', value: 'Karnataka' },
+      { label: 'mapping', value: 'Interactive Map' },
+      { label: 'frontend', value: 'React + TS' },
+    ],
+    districtsPreview: [
+      { name: 'Dharwad / Hubli', type: 'IRCA & Psychiatry', count: 'District Node' },
+      { name: 'Bengaluru Urban', type: 'Hospitals & Rehab', count: 'District Node' },
+      { name: 'Mysuru', type: 'IRCA Centers', count: 'District Node' },
+      { name: 'Belagavi', type: 'Clinical Discovery', count: 'District Node' },
+    ],
+    stack: ['React', 'TypeScript', 'HTML', 'CSS', 'JavaScript', 'Vercel'],
+    githubUrl: 'https://github.com/Prasad-Huddar/IRCA-Platform',
+    liveUrl: 'https://ircaplatform.vercel.app/',
+    diagram: null,
+  },
+  {
+    id: 'flu-shot-ml',
+    accent: 'amber',
+    title: 'Flu Shot Learning Predictive Modeling',
+    shortTitle: 'Flu Shot ML',
+    subtitle: 'DrivenData Competition · H1N1 & Seasonal',
+    category: 'AI / ML & Research',
+    badge: 'DrivenData Top 1%',
+    year: '2025',
+    heroStat: { value: '#61', label: 'of 8,535 · 0.8639 AUROC' },
+    summary:
+      'Tabular ML modeling pipeline predicting H1N1 and seasonal vaccine uptake across survey features, placing #61 / 8,535 globally.',
+    highlights: [
+      'Engineered multi-label classification features for both H1N1 and seasonal vaccine uptake targets across demographic and behavioral surveys.',
+      'Validated across 9 verified DrivenData competition submissions with calibration and ensemble AUROC tuning.',
+      'Achieved Rank #61 out of 8,535 participants (top 1%) with 0.8639 public AUROC score.',
+    ],
+    metrics: [
+      { label: 'global rank', value: '#61 / 8,535' },
+      { label: 'auroc', value: '0.8639' },
+      { label: 'submissions', value: '9 Verified' },
+    ],
+    stack: ['Python', 'Tabular ML', 'Feature Engineering', 'AUROC Optimization', 'Scikit-learn'],
+    liveUrl: 'https://www.drivendata.org/users/Prasad-Huddar/',
+    diagram: '/assets/certificates/drivendata-profile.png',
+    diagramCaption: 'DrivenData Competitor Profile — Flu Shot Learning: Predict H1N1 and Seasonal Flu Vaccines',
+  },
+  {
+    id: 'tripnest',
+    accent: 'violet',
+    title: 'TripNest Full-Stack MERN Travel Platform',
+    shortTitle: 'TripNest',
+    subtitle: 'Internship Project · UltiSmart Infotech LLP',
+    category: 'Full-Stack / Web',
+    badge: 'Internship Project',
+    year: '2024',
+    summary:
+      'End-to-end MERN travel discovery platform built with stateless JWT authentication, structured REST APIs, and Vercel cloud deployment.',
+    highlights: [
+      'Built full-stack architecture with React, Node.js, Express.js, MongoDB, and Tailwind CSS during internship.',
+      'Implemented stateless JWT authentication and structured REST API routes for travel discovery.',
+      'Applied cloud virtualization, storage, and networking practices across development, testing, and Vercel hosting.',
+    ],
+    metrics: [
+      { label: 'stack', value: 'MERN' },
+      { label: 'security', value: 'JWT Auth' },
+      { label: 'deploy', value: 'Vercel Cloud' },
+    ],
+    stack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'JWT', 'Tailwind CSS', 'Vercel'],
+    githubUrl: 'https://github.com/Prasad-Huddar/Trip-Nest',
+    liveUrl: 'https://tripnest-explore.vercel.app/',
+    diagram: null,
+  },
+  {
+    id: 'coa-processor',
+    accent: 'emerald',
+    title: '8-bit Processor with 2-Address Immediate Format',
+    shortTitle: '8-bit Processor (COA)',
+    subtitle: 'Computer Architecture · Logisim',
+    category: 'Networking & Systems',
+    badge: 'Computer Architecture',
+    year: '2024',
+    heroStat: { value: '16', label: '8-bit registers (R0–R15)' },
+    summary:
+      'An 8-bit processor designed and simulated in Logisim with a 2-address immediate format (e.g., ADD R2, #03), ALU, 16-register bank, and PSW flags.',
+    highlights: [
+      'ALU: 8-bit addition, subtraction, AND, OR, XOR, and shifts',
+      'Register bank: 16 general-purpose registers (R0–R15) selected by a 4-bit address',
+      'Control unit: decodes each instruction and signals PC, memory, IR, ALU, and registers in sequence',
+      'Status flags: Processor Status Word (PSW) reporting odd/even parity, zero, sign, and half carry',
+    ],
+    instructionTitle: 'One instruction in five steps: ADD R2, #03',
+    instructionSteps: [
+      { step: 'T1: Address', detail: 'MAR ← (PC), and the control unit issues Read' },
+      { step: 'T2: Read', detail: 'MBR ← (memory), PC ← (PC) + 1' },
+      { step: 'T3: Load', detail: 'IR ← (MBR)' },
+      { step: 'T4: Execute', detail: 'ACC ← (R2) + #03' },
+      { step: 'T5: Write back', detail: 'R2 ← (ACC)' },
+    ],
+    builtDetails: [
+      { label: 'ALU', desc: '8-bit addition, subtraction, AND, OR, XOR and shifts' },
+      { label: 'Register bank', desc: '16 general-purpose registers, R0 to R15, selected by a 4-bit address' },
+      { label: 'Control unit', desc: 'decodes each instruction and signals the PC, memory, IR, ALU and registers in sequence' },
+      { label: 'Status flags', desc: 'a processor status word reporting odd/even parity, zero, sign and half carry' },
+    ],
+    learnedDetails: [
+      { label: 'Instruction encoding', desc: 'balancing the opcode, operand fields and immediate value within limited bits' },
+      { label: 'ALU inputs', desc: 'feeding register and immediate operands into the ALU without making it much more complex' },
+      { label: 'Timing', desc: 'keeping each stage in sync as the control unit handles different instruction types' },
+    ],
+    metrics: [
+      { label: 'registers', value: '16 × 8-bit' },
+      { label: 'addressing', value: '2-Addr Imm' },
+      { label: 'simulator', value: 'Logisim' },
+    ],
+    stack: ['Logisim', 'Computer Architecture', 'Instruction Set Design', 'Control Unit Design'],
+    githubUrl: 'https://github.com/Prasad-Huddar/COA',
+    liveUrl: 'https://prasad-huddar.github.io/COA/',
+    diagram: '/assets/projects/coa-processor.png',
+    diagramCaption:
+      'The processor in Logisim: PC, MAR, code memory, MBR, IR, control unit, ALU, register bank and PSW.',
+  },
+];
+
+export const OTHER_VERIFIED_PROJECTS = [];
+
+export const ACHIEVEMENTS = {
+  ieee: {
+    title: 'IEEE Xplore Research Publication',
+    paperTitle:
+      'A Perceptron-Based Multi-Layer Network for Sentiment Classification of Short Text Reviews',
+    venue:
+      'IEEE International Conference on Intelligent and Sustainable Electronics & Computing Technologies (INSECT) 2026',
+    organizer: 'Dr. D. Y. Patil Institute of Technology, Pimpri, Pune · IEEE Pune Section',
+    dates: '29–30 May 2026',
+    metrics: [
+      { label: 'Accuracy', value: '88.56%' },
+      { label: 'Precision', value: '0.889' },
+      { label: 'Recall', value: '0.880' },
+      { label: 'F1-Score', value: '0.885' },
+    ],
+    certificatePdf: '/assets/certificates/ieee-insect-2026.pdf',
+    paperUrl: 'https://ieeexplore.ieee.org/document/11663835',
+    architectureImage: '/assets/projects/sentiment-architecture.jpg',
+  },
+  drivendata: {
+    title: 'DrivenData Flu Shot Learning Competition',
+    subtitle: 'Predict H1N1 and Seasonal Flu Vaccines',
+    rankResume: 'Ranked 61 out of 8,535 participants',
+    auroc: '0.8639 AUROC',
+    profileUrl: 'https://www.drivendata.org/users/Prasad-Huddar/',
+    submissions: '9 competition submissions',
+    screenshot: '/assets/certificates/drivendata-profile.png',
+    note: 'Resume-recorded standing: #61 / 8,535 (0.8639 AUROC); live leaderboard snapshot reflects #75 / 8,704 as later participants joined.',
+  },
+};
+
+export const CERTIFICATES = [
+  {
+    id: 'cert-ieee',
+    title: 'IEEE INSECT 2026 Author Certificate',
+    issuer: 'IEEE Pune Section & Dr. D. Y. Patil Institute of Technology',
+    date: '29–30 May 2026',
+    category: 'Research',
+    highlight: 'Paper Presenter & Author',
+    description:
+      'Certificate of Participation & Presentation for "A Perceptron-Based Multi-Layer Network for Sentiment Classification of Short Text Reviews".',
+    type: 'pdf',
+    src: '/assets/certificates/ieee-insect-2026.pdf',
+    thumbSrc: '/assets/certificates/ieee-author-thumb.png',
+    paperUrl: 'https://ieeexplore.ieee.org/document/11663835',
+    verifyCode: 'IEEE INSECT 2026 · Pune Section',
+  },
+  {
+    id: 'cert-nptel',
+    title: 'Human Computer Interaction (Elite)',
+    issuer: 'NPTEL · IIIT Delhi & IIT Madras (SWAYAM)',
+    date: 'Jul – Oct 2026',
+    category: 'Academic',
+    highlight: '94% Consolidated Score',
+    description:
+      '12-week proctored course completed with 25/25 online assignments and 68.25/75 proctored exam among 4,522 registered candidates.',
+    type: 'image',
+    src: '/assets/certificates/nptel-hci.png',
+    pdfSrc: '/assets/certificates/nptel-hci.pdf',
+    verifyCode: 'Roll No: NPTEL26CS139S554200161',
+  },
+  {
+    id: 'cert-jpmorgan',
+    title: 'Software Engineering Job Simulation',
+    issuer: 'JPMorgan Chase & Co. (Forage)',
+    date: 'February 4, 2026',
+    category: 'Industry',
+    highlight: 'Kafka · H2 · REST APIs',
+    description:
+      'Completed practical engineering tasks in Project Setup, Kafka Integration, H2 Integration, REST API Integration, and REST API Controller.',
+    type: 'image',
+    src: '/assets/certificates/jpmorgan-swe.png',
+    verifyCode: 'Enrolment Code: EQTnbM9L6f4TfvAaL',
+  },
+  {
+    id: 'cert-deloitte',
+    title: 'Technology Job Simulation',
+    issuer: 'Deloitte Australia (Forage)',
+    date: 'June 21, 2026',
+    category: 'Industry',
+    highlight: 'Coding & Development',
+    description:
+      'Completed practical software technology simulation tasks covering Coding and Development workflows.',
+    type: 'image',
+    src: '/assets/certificates/deloitte-tech.png',
+    verifyCode: 'Enrolment Code: gshfmzLKCEEtrHnZW',
+  },
+  {
+    id: 'cert-drivendata',
+    title: 'Flu Shot Learning Competition Standing',
+    issuer: 'DrivenData',
+    date: '2025',
+    category: 'Competition',
+    highlight: 'Rank #61 / 8,535 · 0.8639 AUROC',
+    description:
+      'Competitive ML ranking predicting H1N1 and Seasonal Flu vaccination likelihood across 9 verified submissions.',
+    type: 'image',
+    src: '/assets/certificates/drivendata-profile.png',
+    verifyCode: 'drivendata.org/users/Prasad-Huddar/',
+  },
+  {
+    id: 'cert-aws',
+    title: 'AWS Solutions Architect Associate',
+    issuer: 'Infosys Springboard',
+    date: 'September 2023',
+    category: 'Cloud',
+    highlight: 'Cloud Architecture',
+    description:
+      'Cloud architecture certification covering AWS core compute, storage, networking, security, and resilient system design (listed on Résumé).',
+    type: 'badge',
+    src: null,
+    verifyCode: 'Verified via Résumé · Infosys Springboard',
+  },
+];

@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Circular View Transition for Light / Dark Mode Switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Scroll reveal utility */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(4px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Floating & popping social badges + live SVG circuit flow */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes travelDown {
+  0% {
+    transform: translateY(0%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-float-left {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+.animate-float-right {
+  animation: floatGentle 4.2s ease-in-out 1.4s infinite;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 5 5;
+  animation: dashFlow 1.4s linear infinite;
+}
+
+.animate-travel-down {
+  animation: travelDown 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes travelRight {
+  0% {
+    transform: translateX(0%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-travel-right {
+  animation: travelRight 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Subtle circuit dot-matrix + soft ambient illumination for Projects section */
+.bg-projects-circuit,
+.bg-projects-grid {
+  background-size: 26px 26px, 100% 100%;
+  background-image:
+    radial-gradient(circle, rgba(15, 118, 110, 0.13) 1px, transparent 1px),
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(20, 184, 166, 0.06), transparent 70%);
+}
+
+.dark .bg-projects-circuit,
+.dark .bg-projects-grid {
+  background-image:
+    radial-gradient(circle, rgba(45, 212, 191, 0.15) 1px, transparent 1px),
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(45, 212, 191, 0.08), transparent 70%);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 184, 166, 0.55);
+}
