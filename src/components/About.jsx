@@ -91,7 +91,7 @@ export default function About() {
                 <p>
                   I enjoy working on challenging problems, from designing efficient machine learning models to developing intelligent vision systems and scalable web applications. My interests extend to applied research and competitive machine learning, with an{' '}
                   <strong className="text-slate-900 dark:text-white font-semibold">IEEE Xplore</strong> research publication and a global rank of{' '}
-                  <strong className="text-slate-900 dark:text-white font-semibold">61 out of 8,535</strong> on DrivenData.
+                  <strong className="text-slate-900 dark:text-white font-semibold">35 out of 8,773</strong> on DrivenData.
                 </p>
                 <p>
                   I believe in learning through experimentation, embracing new challenges, and building technology that is both innovative and practical.
