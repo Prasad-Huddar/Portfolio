@@ -414,8 +414,8 @@ export const FEATURED_PROJECTS = [
     ],
     stack: ['Python', 'PyTorch', 'CatBoost', 'LightGBM', 'TabM', 'Scikit-learn', 'NumPy', 'Pandas', 'Google Colab'],
     liveUrl: 'https://www.drivendata.org/users/Prasad-Huddar/',
-    diagram: '/assets/certificates/drivendata-profile.png',
-    diagramCaption: 'DrivenData Competitor Profile — Flu Shot Learning: Predict H1N1 and Seasonal Flu Vaccines',
+    diagram: '/assets/certificates/drivendata-profile.jpg',
+    diagramCaption: 'DrivenData Submissions & Leaderboard — Flu Shot Learning: 0.8651 Best Score · Rank #35 (15 Submissions)',
   },
   {
     id: 'tripnest',
@@ -522,7 +522,7 @@ export const ACHIEVEMENTS = {
     auroc: '0.8651 AUROC',
     profileUrl: 'https://www.drivendata.org/users/Prasad-Huddar/',
     submissions: '15 competition submissions',
-    screenshot: '/assets/certificates/drivendata-profile.png',
+    screenshot: '/assets/certificates/drivendata-profile.jpg',
     note: 'Achieved Global Rank #35 out of 8,773 participants (Top 1%) with 0.8651 public AUROC across 15 verified submissions.',
   },
 };
@@ -593,7 +593,7 @@ export const CERTIFICATES = [
     description:
       'Competitive ML ensemble (CatBoost, LightGBM, TabM) predicting H1N1 and seasonal influenza vaccination outcomes across 15 submissions, achieving Global Rank #35 (Top 1%).',
     type: 'image',
-    src: '/assets/certificates/drivendata-profile.png',
+    src: '/assets/certificates/drivendata-profile.jpg',
     verifyCode: 'drivendata.org/users/Prasad-Huddar/',
   },
   {
